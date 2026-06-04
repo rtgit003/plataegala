@@ -1,0 +1,129 @@
+/* PlataEgala admin color scheme — dark navy sidebar + egov blue accents.
+ * Scoped to the admin chrome only (sidebar + admin bar) — content areas
+ * stay native so plugins look correct. */
+
+:root {
+    --pe-bg:        #001b35;
+    --pe-bg-hover:  #00264d;
+    --pe-bg-darker: #00132a;
+    --pe-text:      #c7d2e1;
+    --pe-text-bright: #ffffff;
+    --pe-accent:    #0058d2;
+    --pe-accent-hover: #1f7be0;
+    --pe-accent-soft: #eaf2ff;
+}
+
+/* ===== Admin sidebar ===== */
+#adminmenuback,
+#adminmenuwrap,
+#adminmenu {
+    background: var(--pe-bg);
+}
+
+#adminmenu a {
+    color: var(--pe-text);
+}
+
+#adminmenu div.wp-menu-image:before {
+    color: rgba(255,255,255,0.65);
+}
+
+#adminmenu li.menu-top:hover,
+#adminmenu li.opensub > a.menu-top,
+#adminmenu li > a.menu-top:focus {
+    background: var(--pe-bg-hover);
+    color: var(--pe-text-bright);
+}
+
+#adminmenu li.menu-top:hover div.wp-menu-image:before,
+#adminmenu li.opensub > a.menu-top div.wp-menu-image:before {
+    color: var(--pe-text-bright);
+}
+
+/* Active menu item */
+#adminmenu .wp-menu-arrow,
+#adminmenu .wp-menu-arrow div,
+#adminmenu li.current a.menu-top,
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu {
+    background: var(--pe-accent);
+    color: var(--pe-text-bright);
+}
+
+#adminmenu li.wp-has-current-submenu div.wp-menu-image:before,
+#adminmenu li.current div.wp-menu-image:before {
+    color: var(--pe-text-bright);
+}
+
+/* Submenu */
+#adminmenu .wp-submenu {
+    background: var(--pe-bg-darker);
+}
+#adminmenu .wp-submenu a {
+    color: var(--pe-text);
+}
+#adminmenu .wp-submenu a:hover,
+#adminmenu .wp-submenu a:focus,
+#adminmenu .wp-submenu li.current a {
+    color: var(--pe-accent-hover);
+}
+
+/* Notification bubble */
+#adminmenu .awaiting-mod,
+#adminmenu .update-plugins {
+    background: var(--pe-accent);
+    color: var(--pe-text-bright);
+}
+
+/* ===== Admin bar (top) ===== */
+#wpadminbar {
+    background: var(--pe-bg);
+}
+#wpadminbar .ab-top-menu > li > .ab-item,
+#wpadminbar > #wp-toolbar > ul > li > .ab-item {
+    color: var(--pe-text);
+}
+#wpadminbar .ab-top-menu > li:hover > .ab-item,
+#wpadminbar .ab-top-menu > li.hover > .ab-item,
+#wpadminbar:not(.mobile) .ab-top-menu > li:not(.menupop) > .ab-item:focus {
+    background: var(--pe-bg-hover);
+    color: var(--pe-text-bright);
+}
+
+#wpadminbar .ab-submenu .ab-item,
+#wpadminbar .quicklinks .menupop ul li a {
+    color: var(--pe-text);
+}
+#wpadminbar .quicklinks .menupop ul.ab-sub-secondary,
+#wpadminbar .quicklinks .menupop ul {
+    background: var(--pe-bg-darker);
+}
+#wpadminbar .quicklinks .menupop ul li a:hover {
+    color: var(--pe-accent-hover);
+}
+
+/* ===== Primary buttons in content area ===== */
+.wp-core-ui .button-primary {
+    background: var(--pe-accent);
+    border-color: var(--pe-accent);
+    color: var(--pe-text-bright);
+    box-shadow: none;
+    text-shadow: none;
+}
+.wp-core-ui .button-primary:hover,
+.wp-core-ui .button-primary:focus {
+    background: #003e96;
+    border-color: #003e96;
+    box-shadow: 0 0 0 3px rgba(0, 88, 210, 0.25);
+}
+.wp-core-ui .button-primary:active {
+    background: #002c70;
+    border-color: #002c70;
+}
+
+/* Links */
+a {
+    color: var(--pe-accent);
+}
+a:hover {
+    color: #003e96;
+}

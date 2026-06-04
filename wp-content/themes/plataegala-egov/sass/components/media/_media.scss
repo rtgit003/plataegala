@@ -1,0 +1,18 @@
+
+.parallax-video,
+.parallax-img {
+	display: block;
+	width: 100%;
+	will-change: transform;
+}
+
+.rotate-on-scroll {
+	transform: translateZ(0);
+	backface-visibility: hidden;
+	will-change: transform;
+
+	img {
+		transform: none;
+		image-rendering: optimizeSpeed;
+	}
+}

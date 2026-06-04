@@ -1,0 +1,44 @@
+# Allowlist .gitignore — versionăm doar codul nostru: tema + plugin custom +
+# helperi root. WP core, alte plugin-uri și conținut user-generated excluse.
+
+# 1. Tot ce nu e listat mai jos = ignorat la nivel root
+/*
+
+# 2. Re-include helperi root
+!/.gitignore
+!/README.md
+!/HOWTO.md
+!/deploy-files.sh
+!/wp-content/
+
+# 3. În wp-content/, ignoră tot și re-include doar themes/ + plugins/
+/wp-content/*
+!/wp-content/themes/
+!/wp-content/plugins/
+
+# 4. În themes/, doar tema noastră
+/wp-content/themes/*
+!/wp-content/themes/plataegala-egov/
+
+# 5. În plugins/, doar plugin-ul nostru
+/wp-content/plugins/*
+!/wp-content/plugins/plataegala-plugin/
+
+# 6. Excluderi interne în tema noastră
+/wp-content/themes/plataegala-egov/node_modules/
+/wp-content/themes/plataegala-egov/dist/
+/wp-content/themes/plataegala-egov/.sass-cache/
+/wp-content/themes/plataegala-egov/*.zip
+
+# 7. Excluderi interne în plugin
+/wp-content/plugins/plataegala-plugin/vendor/
+/wp-content/plugins/plataegala-plugin/*.log
+
+# 8. Sistem / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

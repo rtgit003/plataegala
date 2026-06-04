@@ -1,0 +1,51 @@
+// SCSS function to convert px to rem
+@function rem($values, $base: 16px) {
+  $result: (); // Initialize an empty list
+
+  @each $value in $values {
+    // Ensure 0 remains unitless
+    $remValue: if($value == 0, 0, calc($value / $base) * 1rem);
+    $result: join($result, ($remValue), space);
+  }
+
+  @return $result;
+}
+
+// SCSS mixin to handle transitions
+@mixin transition($properties, $duration: 0.3s, $timing-function: ease, $delay: 0s) {
+  transition: $properties $duration $timing-function $delay;
+}
+
+
+// SCSS mixin to handle box-shadow
+@mixin box-shadow($x: 0, $y: 0, $blur: 0, $spread: 0, $color: black) {
+  box-shadow: $x $y $blur $spread $color;
+}
+
+// SCSS mixin to handle animations
+@mixin animation($name, $duration: 1s, $timing-function: ease, $delay: 0s, $iteration: 1, $direction: normal, $fill-mode: none) {
+  animation: $name $duration $timing-function $delay $iteration $direction $fill-mode;
+}
+// Example of use => @include animation(example-animation, 2s, ease-in-out, 0s, infinite, alternate, forwards);
+
+
+// SCSS mixin to handle transforms
+@mixin transform($transformations...) {
+  transform: $transformations;
+}
+// Example of use => @include transform(translateX(10px), rotate(45deg), scale(1.2));
+
+// Function for staggered animation
+@mixin staggered-animation($items: 6, $delay: 0.1s, $duration: 0.6s) {
+	@for $i from 1 through $items {
+		&:nth-child(#{$i}) {
+			animation-delay: #{($i - 1) * $delay};
+		}
+	}
+
+	animation-duration: $duration;
+	animation-fill-mode: both;
+	animation-timing-function: ease-in;
+}
+
+

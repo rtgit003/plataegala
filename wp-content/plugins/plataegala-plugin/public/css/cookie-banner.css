@@ -1,0 +1,320 @@
+/* Cookie consent — egov design system look (modal + full-page overlay).
+ * The overlay sits above every other element (incl. main menu) and blocks
+ * interaction until the user makes a choice. */
+
+.plataegala-cookie-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483600; /* above WP admin bar, sticky menus, anything */
+    background: rgba(0, 27, 53, 0.55);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+.plataegala-cookie-overlay.is-visible {
+    display: flex;
+}
+
+body.has-cookie-banner {
+    overflow: hidden;
+}
+
+.plataegala-cookie-banner {
+    background: #ffffff;
+    color: #001b35;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    padding: 28px 32px;
+    width: 100%;
+    max-width: 880px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+    position: relative;
+}
+
+.plataegala-cookie-banner__title {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    line-height: 1.25;
+    color: #001b35;
+}
+
+.plataegala-cookie-banner__desc {
+    font-size: 14px;
+    line-height: 1.55;
+    margin: 0 0 24px;
+    color: #475467;
+}
+
+.plataegala-cookie-banner__link {
+    color: #0058d2;
+    text-decoration: underline;
+}
+
+/* Main-view action row */
+.plataegala-cookie-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.plataegala-cookie-banner__actions .pe-spacer { flex: 1 1 auto; }
+
+.plataegala-cookie-banner__btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.plataegala-cookie-banner__btn:focus-visible {
+    outline: 2px solid #0058d2;
+    outline-offset: 2px;
+}
+
+.plataegala-cookie-banner__btn--manage {
+    color: #001b35;
+    border-color: #001b35;
+    background: #ffffff;
+}
+.plataegala-cookie-banner__btn--manage:hover {
+    background: #f2f4f7;
+}
+
+.plataegala-cookie-banner__btn--necessary {
+    color: #0058d2;
+    border-color: #0058d2;
+    background: #ffffff;
+}
+.plataegala-cookie-banner__btn--necessary:hover {
+    background: #eaf2ff;
+}
+
+.plataegala-cookie-banner__btn--accept,
+.plataegala-cookie-banner__btn--save {
+    color: #ffffff;
+    background: #0058d2;
+    border-color: #0058d2;
+}
+.plataegala-cookie-banner__btn--accept:hover,
+.plataegala-cookie-banner__btn--save:hover {
+    background: #003e96;
+    border-color: #003e96;
+}
+
+/* Preferences view — only visible when .is-prefs-open */
+.plataegala-cookie-banner__prefs { display: none; }
+
+.plataegala-cookie-banner.is-prefs-open .plataegala-cookie-banner__main { display: none; }
+.plataegala-cookie-banner.is-prefs-open .plataegala-cookie-banner__prefs { display: block; }
+
+.plataegala-cookie-banner__prefs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 8px;
+}
+
+.plataegala-cookie-banner__prefs-desc {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #475467;
+    margin: 0 0 20px;
+}
+.plataegala-cookie-banner__prefs-desc p {
+    margin: 0 0 12px;
+}
+.plataegala-cookie-banner__prefs-desc p:last-child {
+    margin-bottom: 0;
+}
+
+.plataegala-cookie-banner__collapse {
+    appearance: none;
+    border: 1px solid #d0d5dd;
+    background: #ffffff;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #475467;
+    transition: background-color 150ms ease;
+}
+.plataegala-cookie-banner__collapse:hover { background: #f2f4f7; }
+.plataegala-cookie-banner__collapse svg { width: 18px; height: 18px; }
+
+.plataegala-cookie-banner__categories {
+    background: #f4f6f8;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+}
+
+.plataegala-cookie-cat {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+}
+
+.plataegala-cookie-cat + .plataegala-cookie-cat {
+    border-top: 1px solid #d0d5dd;
+}
+
+.plataegala-cookie-cat__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.plataegala-cookie-cat__title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #001b35;
+}
+
+.plataegala-cookie-cat__badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #0058d2;
+    border: 1px solid #0058d2;
+    border-radius: 6px;
+    padding: 2px 8px;
+    line-height: 1.4;
+}
+
+.plataegala-cookie-cat__desc {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #475467;
+    max-width: 640px;
+}
+
+/* Locked category: blue checkmark */
+.plataegala-cookie-cat__locked-icon {
+    width: 28px;
+    height: 28px;
+    color: #0058d2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.plataegala-cookie-cat__locked-icon svg { width: 24px; height: 24px; }
+
+/* Toggle switch */
+.plataegala-cookie-toggle {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 26px;
+    flex-shrink: 0;
+}
+.plataegala-cookie-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+.plataegala-cookie-toggle__slider {
+    position: absolute;
+    inset: 0;
+    background: #d0d5dd;
+    border-radius: 26px;
+    cursor: pointer;
+    transition: background-color 180ms ease;
+}
+.plataegala-cookie-toggle__slider::before {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: 20px;
+    height: 20px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+    transition: transform 180ms ease;
+}
+.plataegala-cookie-toggle input:checked + .plataegala-cookie-toggle__slider {
+    background: #0058d2;
+}
+.plataegala-cookie-toggle input:checked + .plataegala-cookie-toggle__slider::before {
+    transform: translateX(22px);
+}
+.plataegala-cookie-toggle input:focus-visible + .plataegala-cookie-toggle__slider {
+    box-shadow: 0 0 0 3px rgba(0, 88, 210, 0.25);
+}
+
+.plataegala-cookie-banner__prefs-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Floating reopen button (FAB) — bottom-right */
+.plataegala-cookie-fab {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background: #0058d2;
+    color: #ffffff;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(0, 27, 53, 0.30);
+    z-index: 2147483500;
+    transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+    padding: 0;
+}
+.plataegala-cookie-fab.is-visible { display: inline-flex; }
+.plataegala-cookie-fab:hover {
+    background: #003e96;
+    transform: scale(1.06);
+    box-shadow: 0 8px 22px rgba(0, 27, 53, 0.36);
+}
+.plataegala-cookie-fab:focus-visible {
+    outline: 3px solid rgba(0, 88, 210, 0.4);
+    outline-offset: 3px;
+}
+.plataegala-cookie-fab svg {
+    width: 38px;
+    height: 38px;
+    display: block;
+}
+
+/* Hide FAB while the modal is open */
+body.has-cookie-banner .plataegala-cookie-fab { display: none; }
+
+/* Mobile */
+@media (max-width: 575px) {
+    .plataegala-cookie-banner { padding: 24px 20px; }
+    .plataegala-cookie-banner__title { font-size: 19px; }
+    .plataegala-cookie-banner__actions { flex-direction: column; align-items: stretch; }
+    .plataegala-cookie-banner__actions .plataegala-cookie-banner__btn { width: 100%; text-align: center; }
+    .plataegala-cookie-banner__actions .pe-spacer { display: none; }
+
+    .plataegala-cookie-fab { width: 48px; height: 48px; bottom: 16px; right: 16px; }
+    .plataegala-cookie-fab svg { width: 30px; height: 30px; }
+}

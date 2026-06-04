@@ -1,0 +1,85 @@
+// WPML styles
+.wpml-ls {
+	border: 0;
+	font-size: rem(14px);
+	line-height: rem(20px);
+	padding: 0;
+
+	a {
+		color: $black-light;
+		padding: rem(3px 6px);
+
+		&:hover {
+			color: $black;
+		}
+	}
+
+	&-current-language {
+
+		a {
+			color: $black;
+			text-decoration: underline;
+		}
+	}
+
+}
+
+@include media-breakpoint-down(sm) {
+	.dropdown {
+
+		&-toggle {
+			background-color: $body-secondary-bg;
+			border-radius: rem(24px);
+			color: $black;
+			font-weight: 600;
+			display: inline-flex;
+			flex-direction: row-reverse;
+			align-items: center;
+			column-gap: rem(4px);
+			padding: rem(9px 12px);
+
+			&:after {
+				content: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M3.62453 9.25012H6.26577C6.34433 7.39061 6.71287 5.69291 7.29095 4.39222C7.37505 4.20301 7.46455 4.02001 7.55947 3.84458C5.43199 4.80479 3.89145 6.83553 3.62453 9.25012ZM10.3333 1.75012C5.77698 1.75012 2.08333 5.44377 2.08333 10.0001C2.08333 14.5565 5.77698 18.2501 10.3333 18.2501C14.8897 18.2501 18.5833 14.5565 18.5833 10.0001C18.5833 5.44377 14.8897 1.75012 10.3333 1.75012ZM10.3333 3.25012C10.1171 3.25012 9.8547 3.34558 9.55289 3.63281C9.24721 3.92371 8.93782 4.38009 8.66167 5.00143C8.18052 6.08402 7.84495 7.56696 7.76721 9.25012H12.8995C12.8217 7.56696 12.4861 6.08402 12.005 5.00143C11.7289 4.38009 11.4195 3.92371 11.1138 3.63281C10.812 3.34558 10.5495 3.25012 10.3333 3.25012ZM14.4009 9.25012C14.3223 7.39061 13.9538 5.69291 13.3757 4.39222C13.2916 4.20301 13.2021 4.02001 13.1072 3.84458C15.2347 4.80479 16.7752 6.83553 17.0421 9.25012H14.4009ZM12.8995 10.7501H7.76721C7.84495 12.4333 8.18052 13.9162 8.66167 14.9988C8.93782 15.6202 9.24721 16.0765 9.55289 16.3674C9.8547 16.6547 10.1171 16.7501 10.3333 16.7501C10.5495 16.7501 10.812 16.6547 11.1138 16.3674C11.4195 16.0765 11.7289 15.6202 12.005 14.9988C12.4861 13.9162 12.8217 12.4333 12.8995 10.7501ZM13.1072 16.1557C13.2021 15.9802 13.2916 15.7972 13.3757 15.608C13.9538 14.3073 14.3223 12.6096 14.4009 10.7501H17.0421C16.7752 13.1647 15.2347 15.1955 13.1072 16.1557ZM7.55948 16.1557C7.46455 15.9802 7.37504 15.7972 7.29095 15.608C6.71287 14.3073 6.34433 12.6096 6.26577 10.7501H3.62453C3.89145 13.1647 5.43199 15.1955 7.55948 16.1557Z' fill='%23121212'/%3E%3C/svg%3E%0A");
+				border: 0;
+				margin: 0;
+				line-height: 0;
+			}
+
+			&:active,
+			&:focus {
+				background-color: $body-secondary-bg !important;
+				color: $black !important;
+			}
+		}
+	}
+
+	.wpml-ls {
+		opacity: 0;
+
+		&.init {
+			opacity: 1;
+		}
+
+		.btn {
+			text-decoration: none;
+		}
+
+		&-item {
+			display: block !important;
+			text-align: center;
+			opacity: 0;
+			@include staggered-animation(16, 0.1s, 0.6s);
+			animation-name: fade-in-bottom;
+
+			.wpml-ls-link {
+				padding: rem(8px);
+			}
+		}
+
+		.dropdown-menu {
+			min-width: rem(50px);
+			overflow: hidden;
+			padding: rem(8px 4px);
+		}
+	}
+}

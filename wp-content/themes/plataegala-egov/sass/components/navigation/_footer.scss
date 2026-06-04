@@ -1,0 +1,125 @@
+/**
+ * Footer navigation styles
+ */
+
+.site-footer {
+	font-size: rem(14px);
+	padding-top: rem(43px);
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	&__menu {
+		margin-bottom: rem(24px);
+
+		h3 {
+			line-height: 150%;
+			margin-bottom: rem(16px);
+		}
+
+		ul,
+		ol {
+			@extend .list-unstyled;
+			margin-bottom: 0;
+		}
+
+		.menu-list {
+			li {
+				&:not(:last-child) {
+					margin-bottom: rem(12px);
+				}
+			}
+		}
+	}
+
+	&__info {
+		font-size: rem(16px);
+		padding: rem(24px);
+		margin-bottom: rem(24px);
+		margin-top: rem(24px);
+	}
+
+	&__partners {
+		column-gap: $spacer*3;
+		margin-bottom: rem(48px);
+		padding-top: rem(24px);
+
+		img {
+			height: rem(90px);
+			width: 100%;
+			object-fit: contain;
+		}
+	}
+
+	&__copyright {
+		font-size: rem(14px);
+		padding: rem(12px 0);
+
+		a {
+			color: inherit;
+		}
+	}
+
+
+	@include media-breakpoint-down(md) {
+
+		&__info {
+			font-size: rem(12px);
+		}
+	}
+
+	@include media-breakpoint-down(sm) {
+		padding-top: rem(19px);
+		padding-bottom: rem(19px);
+
+		&__menu {
+			margin-bottom: rem(16px);
+
+			h3 {
+				margin-bottom: rem(8px);
+				position: relative;
+
+				&.has-collapse {
+					display: flex;
+					justify-content: space-between;
+					align-items: center;
+
+					&:after {
+						content: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 10 10' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9.05969 2.49551C8.97716 2.49746 8.89876 2.53198 8.84159 2.59154L5.00004 6.43309L1.15848 2.59154C1.12936 2.56154 1.0945 2.53769 1.05599 2.52141C1.01748 2.50512 0.976094 2.49673 0.934281 2.49673C0.872089 2.49675 0.811316 2.51532 0.759737 2.55006C0.708158 2.58481 0.668119 2.63416 0.644743 2.69179C0.621367 2.74942 0.615717 2.81272 0.628516 2.87358C0.641315 2.93444 0.67198 2.9901 0.716589 3.03343L4.77909 7.09593C4.8377 7.15452 4.91717 7.18743 5.00004 7.18743C5.0829 7.18743 5.16238 7.15452 5.22098 7.09593L9.28349 3.03343C9.32893 2.98982 9.36013 2.93349 9.37301 2.87183C9.38588 2.81017 9.37982 2.74606 9.35563 2.6879C9.33143 2.62975 9.29023 2.58026 9.23742 2.54593C9.18461 2.5116 9.12266 2.49402 9.05969 2.49551Z' fill='%230058D2'/%3E%3C/svg%3E%0A");
+						@include transition(all, 0.3s, ease);
+					}
+
+					&.active {
+						&:after {
+							@include transform(rotate(180deg));
+							@include transition(all, 0.3s, ease);
+						}
+					}
+				}
+			}
+		}
+
+		&__info {
+			margin: 0;
+			padding: rem(16px);
+		}
+
+		&__partners {
+			column-gap: rem(24px);
+			margin-bottom: rem(16px);
+			padding-top: rem(24px);
+
+			img {
+				height: rem(58px);
+			}
+		}
+
+		&__copyright {
+			flex-direction: column;
+			font-size: rem(12px);
+			line-height: 200%;
+		}
+	}
+}

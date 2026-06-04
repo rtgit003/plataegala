@@ -1,0 +1,34 @@
+.page--contacts {
+
+	.page-heading {
+
+		&__content {
+			margin-bottom: rem(48px);
+		}
+
+		&__illustration {
+			.ellipse-big {
+
+				svg {
+					width: rem(246px);
+					height: rem(246px);
+				}
+			}
+		}
+	}
+
+	@include media-breakpoint-down(sm) {
+
+		.page-heading {
+
+			&__content {
+				margin-bottom: rem(24px);
+			}
+		}
+	}
+
+}
+
+.page-intrebari-si-raspunsuri {
+	@extend .page--contacts;
+}

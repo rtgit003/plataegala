@@ -1,0 +1,52 @@
+.employer-obligations {
+	padding-top: rem(48px);
+
+	@include media-breakpoint-down(sm) {
+		padding-top: rem(24px);
+	}
+}
+
+.employer-complementary-measures {
+	padding-bottom: rem(48px);
+
+	&__grid {
+		row-gap: rem(24px);
+	}
+
+	&__item {
+		padding: rem(32px);
+
+		h2 {
+			margin-bottom: rem(24px);
+		}
+
+		p {
+			margin-bottom: 0;
+		}
+	}
+
+	@include media-breakpoint-down(lg) {
+
+		&__item {
+			padding: rem(24px);
+
+			h2 {
+				font-size: rem(24px);
+				margin-bottom: rem(16px);
+			}
+		}
+	}
+
+	@include media-breakpoint-down(sm) {
+		padding-bottom: rem(24px);
+
+		&__item {
+			padding: rem(16px);
+
+			h2 {
+				font-size: rem(18px);
+				margin-bottom: rem(12px);
+			}
+		}
+	}
+}

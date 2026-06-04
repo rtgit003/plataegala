@@ -1,0 +1,197 @@
+.page-statistici {
+
+	.page-heading {
+
+		&__content {
+			margin-bottom: rem(24px);
+		}
+
+		&__illustration {
+			.ellipse-big {
+
+				svg {
+					width: rem(246px);
+					height: rem(246px);
+					margin-right: rem(40px);
+				}
+			}
+		}
+
+		h4 {
+			margin-bottom: 0;
+		}
+	}
+
+	@include media-breakpoint-down(md) {
+
+		.page-heading {
+
+			&__content {
+				margin-bottom: 0;
+			}
+
+			&__illustration {
+				display: flex;
+				min-height: rem(284px);
+			}
+		}
+	}
+}
+
+// chart styles
+.chart-wrapper {
+	height: rem(790px);
+	margin-bottom: rem(24px);
+	min-height: calc(100% - 24px);
+
+	@include media-breakpoint-down(sm) {
+		height: rem(560px);
+	}
+}
+.chartjs-tooltip {
+	@extend .border;
+	min-width: rem(300px);
+	max-width: rem(324px);
+	display: flex;
+	flex-direction: column;
+	row-gap: rem(4px);
+
+	p {
+		white-space: nowrap;
+		flex: 1;
+		word-break: break-word;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.item-icon {
+		min-width: rem(24px);
+
+		img {
+			filter: grayscale(1) brightness(0);
+		}
+	}
+
+	.item-data {
+		column-gap: rem(10px);
+	}
+
+	.item-value {
+		min-width: rem(36px);
+		text-align: right;
+	}
+}
+
+// chart tabs styles
+.activities-grid {
+	gap: rem(12px);
+
+	.activity-card {
+		@extend .rounded;
+		@extend .border;
+		font-size: rem(14px);
+		line-height: 130%;
+		display: flex;
+		flex-direction: row-reverse;
+		justify-content: space-between;
+		cursor: pointer;
+		column-gap: rem(8px);
+		flex: 0 0 calc(100%/2 - 12px);
+		transition: all 0.3s ease;
+		padding: rem(12px);
+
+		&:hover {
+			@include transform(translateY(-2px));
+			box-shadow: $drop-shadow-300; // egov drop-shadow-300
+		}
+
+		img {
+			width: rem(24px);
+			height: rem(24px);
+			object-fit: contain;
+			filter: grayscale(1) brightness(0);
+			@include transition(all, .3s, ease-in-out);
+		}
+
+		.name {
+			display: -webkit-box;
+			-webkit-line-clamp: 3;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+
+		&.active {
+			border-color: transparent !important;
+		}
+	}
+
+	@include media-breakpoint-down(xl) {
+
+		.activity-card {
+			font-size: rem(14px);
+			flex: 0 0 calc(25% - 24px);
+			padding: rem(16px);
+		}
+	}
+
+	@include media-breakpoint-down(md) {
+		gap: rem(12px);
+
+		.activity-card {
+			flex: 0 0 calc(33.3333% - 12px);
+			padding: rem(12px);
+		}
+	}
+
+	@include media-breakpoint-down(sm) {
+
+		.activity-card {
+			font-size: rem(12px);
+			flex: 0 0 calc(50% - 12px);
+		}
+	}
+}
+
+// table
+.activity-data-table {
+	border-collapse: separate;
+
+	thead,
+	tbody {
+
+		tr {
+			th,
+			td {
+				border-color: $white;
+				border-width: rem(1px);
+			}
+
+			td:not(.activity-name) {
+				text-align: center;
+				vertical-align: middle;
+				padding: rem(11px);
+			}
+
+			.activity-name {
+				width: 352px;
+				padding-right: rem(24px);
+				padding-left: 0;
+			}
+		}
+	}
+
+	thead {
+
+		tr {
+			th {
+				padding: rem(22px 12px 20px);
+			}
+		}
+	}
+
+	@include media-breakpoint-down(xl) {
+		font-size: rem(14px);
+	}
+}
+

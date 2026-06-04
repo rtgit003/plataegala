@@ -1,0 +1,109 @@
+/* Phase 3 — subtle global admin theming.
+ *
+ * Applied on EVERY wp-admin screen. Rules are intentionally minimal and
+ * conservative — only what makes the whole admin feel cohesive with the
+ * egov design tokens, without overriding plugin UIs (ACF, WPML, Site Kit,
+ * etc.) that depend on WP's native look.
+ *
+ * What we touch:
+ *   - Font family across content area
+ *   - Primary buttons (color, radius, focus ring)
+ *   - Form input focus ring (consistent egov blue glow)
+ *   - Native page title / h1 typography
+ *   - Notice cards (radius + slight shadow)
+ *
+ * What we explicitly leave alone:
+ *   - wp-list-table layout, sort, pagination
+ *   - Gutenberg/Block editor
+ *   - Media library
+ *   - ACF / WPML / Site Kit / CF7 internals
+ */
+
+:root {
+    --pe-primary:        #0058d2;
+    --pe-primary-hover:  #003e96;
+    --pe-primary-soft:   rgba(0, 88, 210, 0.15);
+    --pe-radius-sm:      6px;
+    --pe-radius:         8px;
+    --pe-font-stack:     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+/* Font across the content area (skip block editor + media library) */
+body.wp-admin:not(.block-editor-page):not(.upload-php) #wpbody-content,
+body.wp-admin:not(.block-editor-page):not(.upload-php) #wpbody-content .wrap {
+    font-family: var(--pe-font-stack);
+}
+
+/* Page title — softer hierarchy */
+body.wp-admin .wrap > h1.wp-heading-inline,
+body.wp-admin .wrap > h1 {
+    font-family: var(--pe-font-stack);
+    font-weight: 600;
+}
+
+/* Primary buttons — consistent radius + focus glow.
+ * (Limited to buttons outside the block editor canvas.) */
+.wp-core-ui .button-primary {
+    background: var(--pe-primary);
+    border-color: var(--pe-primary);
+    border-radius: var(--pe-radius);
+    text-shadow: none;
+    box-shadow: none;
+}
+.wp-core-ui .button-primary:hover,
+.wp-core-ui .button-primary:focus {
+    background: var(--pe-primary-hover);
+    border-color: var(--pe-primary-hover);
+}
+.wp-core-ui .button-primary:focus {
+    box-shadow: 0 0 0 3px var(--pe-primary-soft);
+}
+
+/* Secondary / default buttons — keep WP style but rounder corners */
+.wp-core-ui .button,
+.wp-core-ui .button-secondary {
+    border-radius: var(--pe-radius);
+}
+
+/* Form input focus ring — consistent everywhere */
+body.wp-admin input[type="text"]:focus,
+body.wp-admin input[type="email"]:focus,
+body.wp-admin input[type="url"]:focus,
+body.wp-admin input[type="password"]:focus,
+body.wp-admin input[type="search"]:focus,
+body.wp-admin input[type="number"]:focus,
+body.wp-admin input[type="tel"]:focus,
+body.wp-admin select:focus,
+body.wp-admin textarea:focus {
+    border-color: var(--pe-primary);
+    box-shadow: 0 0 0 3px var(--pe-primary-soft);
+    outline: 0;
+}
+
+/* Notices — softer corners + tiny shadow. Doesn't change colors. */
+body.wp-admin .notice,
+body.wp-admin div.updated,
+body.wp-admin div.error {
+    border-radius: var(--pe-radius-sm);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+/* Postbox containers — slightly rounder corners on edit screens. */
+body.wp-admin .postbox {
+    border-radius: var(--pe-radius);
+}
+
+/* Links — egov blue consistent across admin */
+body.wp-admin a,
+body.wp-admin .row-actions a {
+    color: var(--pe-primary);
+}
+body.wp-admin a:hover {
+    color: var(--pe-primary-hover);
+}
+
+/* Skip the link color override inside Block Editor + Media (their own UIs) */
+.block-editor-page a,
+.upload-php a {
+    color: inherit;
+}

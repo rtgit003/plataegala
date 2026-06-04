@@ -1,0 +1,270 @@
+.wpcf7 {
+	margin-bottom: rem(24px);
+
+	button[type="submit"] {
+		@extend .btn-lg;
+	}
+
+	textarea {
+		font-size: rem(18px);
+		padding: rem(26px 32px);
+		resize: none;
+	}
+}
+
+.form-control {
+	padding: rem(12px 16px);
+
+	&:focus {
+		box-shadow: none;
+		border-color: $dark;
+	}
+}
+
+.search-form {
+
+	.search-field {
+		@extend .form-control;
+	}
+
+	.search-submit {
+		@extend .btn;
+		@extend .btn-info;
+		@extend .btn-lg;
+		@extend .rounded-5;
+		@extend .py-3;
+		@extend .px-4;
+		@extend .ms-2;
+	}
+}
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+	-moz-appearance: textfield;
+	appearance: textfield;
+}
+// =============================================================================
+// Select2 — stilizare globală după egov Design System
+// Dropdown-ul e appendat la <body> de librărie, deci .select2-dropdown
+// trebuie la root level (nu nested în .select2-container).
+// =============================================================================
+
+.select2-container {
+
+	// Trigger / control
+	.select2-selection {
+
+		&--single {
+			height: rem(48px) !important;
+			border: 1px solid $border-color !important;
+			border-radius: $border-radius !important;
+			transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+			.select2-selection__rendered {
+				color: $body-color !important;
+				line-height: rem(48px) !important;
+				padding-left: rem(12px) !important;
+				padding-right: rem(36px) !important;
+			}
+
+			.select2-selection__placeholder {
+				color: $gray-400;
+			}
+
+			.select2-selection__arrow {
+				height: 100% !important;
+				width: rem(36px) !important;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+
+				&:after {
+					content: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M4.33396 8.83799C4.64594 8.52601 5.15176 8.52601 5.46374 8.83799L11.3096 14.6838C11.6909 15.0651 12.3091 15.0651 12.6904 14.6838L18.5362 8.83799C18.8482 8.52601 19.354 8.52601 19.666 8.83799C19.978 9.14997 19.978 9.65579 19.666 9.96777L13.8202 15.8136C12.8149 16.8188 11.1851 16.8189 10.1798 15.8136L4.33396 9.96777C4.02198 9.65579 4.02198 9.14997 4.33396 8.83799Z' fill='%23757575'/%3E%3C/svg%3E");
+					line-height: 1;
+				}
+
+				b {
+					display: none;
+				}
+			}
+		}
+	}
+
+	// Hover — border mai închis + outline subtil
+	&:not(.select2-container--disabled):hover {
+		.select2-selection--single {
+			border-color: $gray-600;
+			box-shadow: 0 0 0 0.5px $gray-600;
+		}
+	}
+
+	// Focus și open — border albastru + ring
+	&--focus,
+	&--open {
+		.select2-selection--single {
+			border-color: $blue !important;
+			box-shadow: 0 0 0 rem(4px) rgba($blue-sky-600, 0.12) !important;
+			outline: none;
+		}
+	}
+
+	// Disabled
+	&--disabled {
+		.select2-selection--single {
+			background-color: $gray-100;
+			border-color: $border-color;
+			opacity: 0.7;
+			cursor: not-allowed;
+		}
+	}
+
+	// Search field în interiorul dropdown-ului
+	.select2-search--dropdown {
+		padding: rem(12px) rem(12px) 0;
+
+		.select2-search__field {
+			border: 1px solid $border-color;
+			border-radius: $border-radius;
+			padding: rem(8px) rem(12px);
+			font-size: rem(14px);
+			width: 100%;
+			outline: none;
+
+			&:focus {
+				border-color: $blue;
+			}
+		}
+	}
+
+	.select2-dropdown {
+
+		&--above {
+			display: flex;
+			flex-direction: column-reverse;
+
+			.select2-search--dropdown {
+				padding: rem(12px);
+			}
+		}
+	}
+}
+
+// =============================================================================
+// Input Message — egov Design System assistive text
+// =============================================================================
+
+.input-message {
+	font-size: rem(14px);
+	margin-top: rem(4px);
+	display: flex;
+	align-items: center;
+	gap: rem(4px);
+	line-height: 1.4;
+
+	.icon {
+		flex-shrink: 0;
+		display: flex;
+		align-items: center;
+		font-size: rem(16px);
+		line-height: 1;
+	}
+
+	&.default     { color: $gray-500; }
+	&.warning     { color: $warning; }
+	&.destructive { color: $red; }
+	&.success     { color: $forest-green-600; }
+}
+
+// Input în stare de eroare — border roșu
+.is-invalid.form-control,
+.is-invalid.form-select {
+	border-color: $red !important;
+	box-shadow: none !important;
+
+	&:focus {
+		border-color: $red !important;
+		box-shadow: 0 0 0 rem(4px) rgba($red, 0.12) !important;
+	}
+}
+
+// Select2 în stare de eroare
+.select2-container.is-invalid {
+	.select2-selection--single {
+		border-color: $red !important;
+		box-shadow: none !important;
+	}
+}
+
+// Dropdown — la root level fiindcă Select2 îl appendează la <body>
+.select2-dropdown {
+	border: 1px solid $border-color !important;
+	border-radius: $border-radius !important;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08) !important;
+
+	&--below {
+		margin-top: rem(6px);
+	}
+
+	&--above {
+		margin-bottom: rem(6px);
+	}
+
+	&.no-search-input {
+		.select2-search {
+			opacity: 0;
+			visibility: hidden;
+			pointer-events: none;
+			height: 0;
+		}
+	}
+
+	.select2-results {
+
+		&__options {
+			padding: rem(8px) !important;
+		}
+
+		&__option {
+			border-radius: $border-radius-sm;
+			padding: rem(8px) rem(10px);
+			color: $body-color;
+			font-size: rem(16px);
+			transition: background-color 0.1s ease-in-out;
+
+			// Hover în dropdown
+			&--highlighted {
+				background-color: $gray-200 !important;
+				color: $body-color !important;
+			}
+
+			// Opțiunea selectată
+			&--selected {
+				background-color: $blue-sky-100 !important;
+				color: $blue !important;
+				font-weight: 600;
+				position: relative;
+				padding-right: rem(36px);
+
+				&::after {
+					content: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M20.707 5.293a1 1 0 0 1 0 1.414l-11 11a1 1 0 0 1-1.414 0l-5-5a1 1 0 1 1 1.414-1.414L9 15.586 19.293 5.293a1 1 0 0 1 1.414 0z' fill='%230058D2'/%3E%3C/svg%3E");
+					position: absolute;
+					right: rem(10px);
+					top: 50%;
+					transform: translateY(-50%);
+					line-height: 1;
+				}
+
+				&.select2-results__option--highlighted {
+					background-color: $blue-sky-150 !important;
+				}
+			}
+		}
+	}
+}

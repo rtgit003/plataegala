@@ -1,0 +1,261 @@
+/**
+ * Header navigation styles
+ *
+ */
+.site-header {
+	&.fixed-top {
+		@extend .fade-in-top;
+	}
+
+	&__top-nav {
+		border-bottom: 1px solid $border-color;
+		font-size: rem(12px);
+		padding: rem(4px 0);
+	}
+
+	.top-logo {
+		column-gap: rem(4px);
+		a {
+			column-gap: rem(4px);
+			color: $black;
+			text-decoration: none;
+		}
+	}
+
+	@include media-breakpoint-down(xl) {
+		z-index: 9999;
+
+		&.modal-open {
+			.navbar__actions {
+				opacity: 0;
+				visibility: hidden;
+			}
+		}
+	}
+
+	@include media-breakpoint-down(sm) {
+		&__top-nav {
+			display: none;
+		}
+	}
+}
+
+.navbar {
+	background-color: $white;
+	border-bottom: 1px solid $border-color;
+	z-index: 9;
+
+	.nav-link {
+
+		&.active {
+			font-weight: 700;
+		}
+		&:hover {
+			color: $black;
+		}
+	}
+
+	&-collapse {
+		position: relative;
+	}
+
+	.highlight {
+		position: absolute;
+		border-bottom: 4px solid $blue-light;
+		z-index: -1;
+		bottom: 0;
+		left: 0;
+		pointer-events: none;
+		transform: translateX(-60px);
+		@include transition(all, .3s, ease-in-out);
+	}
+
+	.btn--icon {
+		color: $black;
+	}
+
+	&__search-form {
+		background-color: $white;
+		align-items: center;
+		z-index: 99;
+		margin-top: -5px;
+
+		.search-field {
+			min-width: rem(245px);
+		}
+
+		.search-submit {
+			display: none;
+		}
+	}
+
+	// RESPONSIVE \\
+	@include media-breakpoint-down(xxl) {
+		padding-top: rem(16px);
+		padding-bottom: rem(16px);
+
+		&__actions {
+			flex: 1;
+			justify-content: flex-end;
+		}
+
+		// the menu
+		&-collapse {
+			background-color: $white;
+			position: absolute;
+			top: 100%;
+			left: 0;
+			width: 100%;
+			z-index: 3;
+			@include animation(fade-in-bottom, .3s, ease-in, 0s, 1, alternate, forwards);
+
+			&.collapsing {
+				display: none;
+				transition: none !important;
+			}
+		}
+
+		&-toggler {
+
+			&-icon {
+				width: rem(24px);
+				height: rem(24px);
+				background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21 17.0996L21.0918 17.1045C21.5457 17.1505 21.9004 17.5339 21.9004 18C21.9004 18.4661 21.5457 18.8495 21.0918 18.8955L21 18.9004H3C2.50294 18.9004 2.09961 18.4971 2.09961 18C2.09961 17.5029 2.50294 17.0996 3 17.0996H21ZM21 11.0996L21.0918 11.1045C21.5457 11.1505 21.9004 11.5339 21.9004 12C21.9004 12.4661 21.5457 12.8495 21.0918 12.8955L21 12.9004H3C2.50294 12.9004 2.09961 12.4971 2.09961 12C2.09961 11.5029 2.50294 11.0996 3 11.0996H21ZM21 5.09961L21.0918 5.10449C21.5457 5.15047 21.9004 5.53393 21.9004 6C21.9004 6.46607 21.5457 6.84953 21.0918 6.89551L21 6.90039H3C2.50294 6.90039 2.09961 6.49706 2.09961 6C2.09961 5.50294 2.50294 5.09961 3 5.09961H21Z' fill='%23121212'/%3E%3C/svg%3E%0A");
+			}
+
+			&[aria-expanded="true"] {
+
+				.navbar-toggler-icon {
+					background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M4.8418 4.8418C5.20443 4.47917 5.79237 4.47917 6.15499 4.8418L11.9984 10.6852L17.8418 4.8418C18.2044 4.47917 18.7924 4.47917 19.155 4.8418C19.5176 5.20443 19.5176 5.79237 19.155 6.15499L13.3116 11.9984L19.155 17.8418C19.5176 18.2044 19.5176 18.7924 19.155 19.155C18.7924 19.5176 18.2044 19.5176 17.8418 19.155L11.9984 13.3116L6.15499 19.155C5.79237 19.5176 5.20443 19.5176 4.8418 19.155C4.47917 18.7924 4.47917 18.2044 4.8418 17.8418L10.6852 11.9984L4.8418 6.15499C4.47917 5.79237 4.47917 5.20443 4.8418 4.8418Z' fill='%23121212'/%3E%3C/svg%3E%0A");
+				}
+			}
+		}
+
+		&-nav {
+			flex-direction: row;
+			justify-content: center;
+			column-gap: rem(24px);
+		}
+	}
+
+	@include media-breakpoint-down(xl) {
+
+		&-collapse {
+			height: 100vh;
+			max-width: rem(400px);
+			padding-top: rem(12px);
+			@include animation(fade-in-left, .3s, ease-in, 0s, 1, alternate, forwards);
+		}
+
+		&-nav {
+			flex-direction: column;
+			padding: rem(24px 32px 0);
+
+			li {
+				&:not(:last-child) {
+					margin-bottom: 0;
+				}
+			}
+
+			.nav-link {
+				padding: rem(12px 0);
+			}
+		}
+
+		&-collapse__actions {
+			margin-top: rem(16px);
+			padding: rem(32px 12px 24px);
+		}
+	}
+
+	@include media-breakpoint-down(md) {
+
+		.highlight {
+			display: none !important;
+		}
+
+		&-nav {
+			padding: rem(21px 12px 0);
+		}
+
+		.btn--calculator {
+			display: none !important;
+		}
+	}
+
+	@include media-breakpoint-down(sm) {
+		font-size: rem(16px);
+
+		&-brand {
+
+			img {
+				max-width: rem(130px);
+			}
+		}
+
+		&-collapse {
+			max-width: 100%;
+			height: calc(100vh - 65px);
+		}
+
+		&-toggler {
+			padding: rem(7px);
+		}
+
+		&__actions {
+			column-gap: rem(7px);
+			flex-direction: row-reverse;
+
+			.search-trigger {
+				display: none;
+			}
+
+			.btn {
+				width: rem(36px);
+				height: rem(32px);
+				justify-content: center;
+				align-items: center;
+				padding: 0;
+			}
+
+			.btn-info,
+			.btn-primary {
+				border-radius: rem(6px) !important;
+
+				span:last-child {
+					display: none;
+				}
+			}
+		}
+
+		&__search-form {
+			margin-top: 0;
+			padding: rem(0 12px);
+
+			.search-form {
+				position: relative;
+
+				> label {
+					display: block;
+				}
+			}
+
+			.search-submit {
+				border: 0;
+				border-radius: 0;
+				display: block;
+				position: absolute;
+				top: 0;
+				right: 0;
+				margin: 0;
+				font-size: 0;
+				background-color: transparent;
+				background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M10.9999 4.84999C7.60335 4.84999 4.8499 7.60344 4.8499 11C4.8499 14.3965 7.60335 17.15 10.9999 17.15C14.3965 17.15 17.1499 14.3965 17.1499 11C17.1499 7.60344 14.3965 4.84999 10.9999 4.84999ZM3.1499 11C3.1499 6.66456 6.66447 3.14999 10.9999 3.14999C15.3353 3.14999 18.8499 6.66456 18.8499 11C18.8499 12.8615 18.202 14.5717 17.1193 15.9173L20.6009 19.3989C20.9329 19.7309 20.9329 20.2691 20.6009 20.601C20.269 20.933 19.7308 20.933 19.3988 20.601L15.9172 17.1194C14.5716 18.202 12.8614 18.85 10.9999 18.85C6.66447 18.85 3.1499 15.3354 3.1499 11Z' fill='%23121212'/%3E%3C/svg%3E%0A");
+				background-position: center;
+				background-repeat: no-repeat;
+				height: 100%;
+				opacity: .35;
+			}
+		}
+	}
+}

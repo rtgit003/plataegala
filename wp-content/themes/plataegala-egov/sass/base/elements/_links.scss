@@ -1,0 +1,38 @@
+a {
+  text-decoration-style: solid;
+  text-decoration-color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  @include transition(all, 0.3s, ease-in-out);
+
+  &:hover,
+  &:focus,
+  &:active {
+  	color: $black;
+    outline: 0;
+    @include transition(all, 0.3s, ease-in-out);
+  }
+
+}
+
+
+// social media links
+.social-links {
+  column-gap: rem(10px);
+
+  img {
+    @include transition(all, 0.3s, ease-in-out);
+  }
+
+  a {
+
+    &:hover,
+    &:focus,
+    &:active {
+      img {
+        @include transition(all, 0.3s, ease-in-out);
+        transform: scale(1.1);
+      }
+    }
+  }
+}

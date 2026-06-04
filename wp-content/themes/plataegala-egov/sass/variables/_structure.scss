@@ -1,0 +1,99 @@
+// =============================================================================
+// egov Design System — Shadow Tokens
+// Sursa: https://egov-moldova.github.io/design-system/Components/efects.html
+// =============================================================================
+$drop-shadow-100:         0 0 0.5px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.15);
+$drop-shadow-100-inverse: 0 0 0.5px rgba(0, 0, 0, 0.3), 0 -1px 3px rgba(0, 0, 0, 0.15);
+$drop-shadow-200:         0 0 0.5px rgba(0, 0, 0, 0.18), 0 3px 8px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.08);
+$drop-shadow-300:         0 0 0.5px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.08), 0 5px 12px rgba(0, 0, 0, 0.08);
+$drop-shadow-400:         0 0 0.5px rgba(0, 0, 0, 0.12), 0 10px 24px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.08);
+$drop-shadow-500:         0 0 0.5px rgba(0, 0, 0, 0.08), 0 3px 12px rgba(0, 0, 0, 0.05), 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 5px rgba(0, 0, 0, 0.1);
+$drop-shadow-600:         0 0 0.5px rgba(0, 0, 0, 0.08), 0 3px 12px rgba(0, 0, 0, 0.05), 0 16px 48px rgba(0, 0, 0, 0.14), 0 6px 12px rgba(0, 0, 0, 0.1);
+
+// Override Bootstrap shadow utility cu drop-shadow-300 (echivalent vizual)
+$box-shadow:    $drop-shadow-300;
+$box-shadow-sm: $drop-shadow-100;
+$box-shadow-lg: $drop-shadow-500;
+
+// =============================================================================
+// egov Design System — Border Radius Tokens
+// Sursa: https://egov-moldova.github.io/design-system/Components/radius-preview.html
+// =============================================================================
+$border-radius-egov-0:    0;
+$border-radius-egov-4:    4px;
+$border-radius-egov-6:    6px;
+$border-radius-egov-8:    8px;
+$border-radius-egov-12:   12px;
+$border-radius-egov-16:   16px;
+$border-radius-egov-32:   32px;
+$border-radius-egov-full: 9999px;
+
+// Bootstrap border-radius overrides mapate la egov tokens
+$border-radius:      $border-radius-egov-8;
+$border-radius-sm:   $border-radius-egov-4;
+$border-radius-lg:   $border-radius-egov-12;
+$border-radius-xl:   $border-radius-egov-16;
+$border-radius-xxl:  $border-radius-egov-32;
+$border-radius-pill: $border-radius-egov-full;
+
+// =============================================================================
+// Navbar
+// =============================================================================
+$navbar-padding-y: 0;
+$navbar-padding-x: 0;
+$navbar-brand-padding-y: 0;
+
+$navbar-nav-link-padding-x: .875rem;
+$nav-link-font-weight: 500;
+$nav-link-padding-y: 1.5rem;
+
+$navbar-toggler-padding-x: 0.8rem;
+$navbar-toggler-padding-y: 0.8rem;
+$navbar-toggler-border-radius: 0;
+$navbar-toggler-focus-width: 0;
+$navbar-toggler-focus-box-shadow: none;
+$navbar-dark-toggler-icon-bg: none;
+$navbar-light-toggler-icon-bg: none;
+$navbar-light-toggler-border-color: transparent;
+
+// Buttons
+$btn-padding-x: 1rem;
+$btn-padding-y: 0.4375rem;
+$btn-line-height: 1;
+$btn-focus-box-shadow: none;
+$btn-active-box-shadow: none;
+$btn-color: #fff;
+
+// Alerts
+$alert-padding-x: 2rem;
+$alert-padding-y: 1.875rem;
+$alert-border-radius: $border-radius-egov-16; // 16px
+$alert-border-width: 0;
+$alert-margin-bottom: 0;
+$info-text-emphasis: #000;
+
+// Accordions
+$accordion-border-radius: $border-radius-egov-0; // 0
+$accordion-body-padding-x: 1rem;
+
+// Table
+$table-color: #000;
+
+// Containers
+$container-max-widths: (
+	sm: 540px,
+	md: 720px,
+	lg: 960px,
+	xl: 1140px,
+	xxl: 1344px
+);
+
+// Progress
+$progress-height: 1.5rem;
+$progress-border-radius: $border-radius-egov-full; // 9999px
+$progress-box-shadow: none;
+$progress-bg: #007B43;
+
+// Tabs
+$nav-underline-border-width: 1px;
+$nav-underline-gap: .5rem;

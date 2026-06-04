@@ -1,0 +1,96 @@
+.error-404 {
+	font-size: rem(18px);
+	padding-top: rem(150px);
+	padding-bottom: rem(48px);
+
+	.error-nr {
+		background-color: $body-secondary-bg;
+		border-radius: rem(16px);
+		font-size: rem(24px);
+		font-weight: 700;
+		width: rem(112px);
+		height: rem(102px);
+		margin-bottom: rem(12px);
+	}
+
+	.form-wrapper {
+		margin-bottom: rem(32px);
+		max-width: rem(640px);
+		margin-inline: auto;
+	}
+
+	/* egov-styled search — button is integrated inside the input field. */
+	.search-form {
+		position: relative;
+		display: block;
+		width: 100%;
+		transition: box-shadow 150ms ease;
+		border-radius: rem(8px);
+
+		&:focus-within {
+			box-shadow: 0 0 0 3px rgba(0, 88, 210, 0.18);
+		}
+	}
+
+	.search-field {
+		width: 100% !important;
+		height: rem(56px);
+		padding: 0 rem(140px) 0 rem(18px);
+		font-size: rem(16px);
+		border: 1px solid $border-color !important;
+		border-radius: rem(8px) !important;
+		background: #ffffff;
+		color: #001b35;
+		outline: none;
+		box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+
+		&:focus {
+			border-color: $blue !important;
+			box-shadow: none;
+		}
+
+		&::placeholder {
+			color: #98a2b3;
+		}
+	}
+
+	.search-submit {
+		position: absolute;
+		top: rem(6px);
+		right: rem(6px);
+		height: rem(44px);
+		padding: 0 rem(22px);
+		font-size: rem(14px);
+		font-weight: 600;
+		color: #ffffff;
+		background: $blue !important;
+		border: 0 !important;
+		border-radius: rem(6px) !important;
+		cursor: pointer;
+		transition: background-color 150ms ease;
+
+		&:hover,
+		&:focus {
+			background: #003e96 !important;
+		}
+	}
+
+	@media (max-width: 575.98px) {
+		.search-field {
+			padding-right: rem(120px);
+			font-size: rem(15px);
+		}
+		.search-submit {
+			padding: 0 rem(16px);
+			font-size: rem(13px);
+		}
+	}
+
+	.actions {
+
+		.btn {
+			font-size: rem(18px);
+			height: rem(90px);
+		}
+	}
+}

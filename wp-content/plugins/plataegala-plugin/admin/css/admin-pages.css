@@ -1,0 +1,396 @@
+/* PlataEgala admin pages — egov design-system reskin.
+ *
+ * Scope: ONLY the plugin's own admin screens
+ *   - PlataEgala Date (toplevel_page_plataegala-options) — 3 tabs (RO/EN/RU)
+ *   - ACF "Setări calculator salarial" sub-page (calculator-salarial_page_calculator-salarial)
+ *   - Dashboard widget #plataegala_stats_widget on the main dashboard
+ *
+ * No selectors below leak outside these scopes — guarded by `body.pe-admin-options`
+ * or `body.pe-admin-calc` or the widget id.
+ */
+
+:root {
+    --pe-color-primary:        #0058d2;
+    --pe-color-primary-hover:  #003e96;
+    --pe-color-primary-soft:   #eaf2ff;
+    --pe-color-text:           #001b35;
+    --pe-color-text-muted:     #475467;
+    --pe-color-border:         #d0d5dd;
+    --pe-color-border-soft:    #e4e7ec;
+    --pe-color-surface:        #ffffff;
+    --pe-color-surface-soft:   #f4f6f8;
+    --pe-color-success:        #027a48;
+    --pe-color-success-soft:   #ecfdf3;
+    --pe-color-warning:        #b54708;
+    --pe-color-warning-soft:   #fffaeb;
+    --pe-color-danger:         #b42318;
+    --pe-color-danger-soft:    #fef3f2;
+
+    --pe-radius:        8px;
+    --pe-radius-lg:     12px;
+    --pe-shadow-sm:     0 1px 2px rgba(16, 24, 40, 0.06);
+    --pe-shadow:        0 4px 8px -2px rgba(16, 24, 40, 0.10), 0 2px 4px -2px rgba(16, 24, 40, 0.06);
+
+    --pe-font:          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+    --pe-fs-sm:         13px;
+    --pe-fs-base:       14px;
+    --pe-fs-lg:         15px;
+    --pe-fs-xl:         18px;
+    --pe-fs-2xl:        22px;
+}
+
+/* =====================================================================
+ * 1) PlataEgala Date — toate 3 taburi
+ * ===================================================================== */
+
+body.pe-admin-options #wpcontent { padding-left: 24px; }
+
+body.pe-admin-options .wrap > h1 {
+    font-family: var(--pe-font);
+    font-size: var(--pe-fs-2xl);
+    color: var(--pe-color-text);
+    margin: 18px 0 14px;
+    padding: 0;
+}
+
+/* Nav tabs — segmented pill look */
+body.pe-admin-options .nav-tab-wrapper {
+    background: var(--pe-color-surface-soft);
+    border: 1px solid var(--pe-color-border-soft);
+    border-radius: var(--pe-radius);
+    padding: 4px;
+    display: inline-flex;
+    gap: 2px;
+    margin: 0 0 20px;
+    box-shadow: var(--pe-shadow-sm);
+}
+body.pe-admin-options .nav-tab-wrapper .nav-tab {
+    background: transparent;
+    border: 0;
+    color: var(--pe-color-text-muted);
+    font-family: var(--pe-font);
+    font-size: var(--pe-fs-base);
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 6px;
+    margin: 0;
+    transition: background-color 150ms ease, color 150ms ease;
+    box-shadow: none;
+    text-decoration: none;
+}
+body.pe-admin-options .nav-tab-wrapper .nav-tab:hover {
+    background: rgba(0,88,210,0.06);
+    color: var(--pe-color-primary);
+}
+body.pe-admin-options .nav-tab-wrapper .nav-tab.nav-tab-active {
+    background: var(--pe-color-surface);
+    color: var(--pe-color-primary);
+    box-shadow: var(--pe-shadow-sm);
+}
+
+/* Form layout — wrap the settings sections in cards */
+body.pe-admin-options .form-table {
+    background: var(--pe-color-surface);
+    border: 1px solid var(--pe-color-border-soft);
+    border-radius: var(--pe-radius-lg);
+    padding: 0;
+    margin: 20px 0 28px;
+    box-shadow: var(--pe-shadow-sm);
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+}
+body.pe-admin-options .form-table > tbody > tr {
+    border-bottom: 1px solid var(--pe-color-border-soft);
+}
+body.pe-admin-options .form-table > tbody > tr:last-child {
+    border-bottom: 0;
+}
+body.pe-admin-options .form-table th {
+    font-family: var(--pe-font);
+    color: var(--pe-color-text);
+    font-size: var(--pe-fs-base);
+    font-weight: 600;
+    padding: 24px 24px;
+    vertical-align: top;
+    width: 260px;
+}
+body.pe-admin-options .form-table td {
+    padding: 24px 24px;
+    font-family: var(--pe-font);
+}
+
+body.pe-admin-options .form-table td p.description {
+    color: var(--pe-color-text-muted);
+    font-size: var(--pe-fs-sm);
+    margin-top: 10px;
+}
+
+/* Sub-section spacing inside a td (e.g. dropdown grid, editor) */
+body.pe-admin-options .form-table td > * + * {
+    margin-top: 16px;
+}
+
+/* Inputs (file, text) */
+body.pe-admin-options input[type="file"],
+body.pe-admin-options input[type="text"],
+body.pe-admin-options input[type="search"],
+body.pe-admin-options select,
+body.pe-admin-options textarea {
+    border: 1px solid var(--pe-color-border);
+    border-radius: var(--pe-radius);
+    padding: 8px 12px;
+    font-family: var(--pe-font);
+    font-size: var(--pe-fs-base);
+    color: var(--pe-color-text);
+    box-shadow: none;
+}
+body.pe-admin-options input[type="text"]:focus,
+body.pe-admin-options input[type="search"]:focus,
+body.pe-admin-options textarea:focus,
+body.pe-admin-options select:focus {
+    border-color: var(--pe-color-primary);
+    box-shadow: 0 0 0 3px rgba(0,88,210,0.15);
+    outline: 0;
+}
+
+/* Primary save button */
+body.pe-admin-options p.submit .button-primary {
+    background: var(--pe-color-primary);
+    border-color: var(--pe-color-primary);
+    color: #fff;
+    border-radius: var(--pe-radius);
+    padding: 8px 22px;
+    font-weight: 600;
+    font-size: var(--pe-fs-base);
+    box-shadow: none;
+    text-shadow: none;
+    height: auto;
+    line-height: 1.4;
+}
+body.pe-admin-options p.submit .button-primary:hover,
+body.pe-admin-options p.submit .button-primary:focus {
+    background: var(--pe-color-primary-hover);
+    border-color: var(--pe-color-primary-hover);
+    box-shadow: 0 0 0 3px rgba(0,88,210,0.25);
+}
+
+/* Status notices (import success/error) */
+body.pe-admin-options .notice {
+    border-radius: var(--pe-radius);
+    border-left-width: 4px;
+    padding: 12px 16px;
+    box-shadow: var(--pe-shadow-sm);
+}
+body.pe-admin-options .notice-success {
+    background: var(--pe-color-success-soft);
+    border-left-color: var(--pe-color-success);
+}
+body.pe-admin-options .notice-error {
+    background: var(--pe-color-danger-soft);
+    border-left-color: var(--pe-color-danger);
+}
+body.pe-admin-options .notice-warning {
+    background: var(--pe-color-warning-soft);
+    border-left-color: var(--pe-color-warning);
+}
+
+/* Functions grid — already styled inline but tighten using egov tokens */
+body.pe-admin-options .plataegala-fn-search {
+    border: 1px solid var(--pe-color-border);
+    border-radius: var(--pe-radius);
+    padding: 8px 12px;
+    font-size: var(--pe-fs-base);
+}
+body.pe-admin-options .plataegala-fn-search:focus {
+    border-color: var(--pe-color-primary);
+    box-shadow: 0 0 0 3px rgba(0,88,210,0.15);
+    outline: 0;
+}
+body.pe-admin-options .plataegala-fn-grid {
+    border-color: var(--pe-color-border-soft) !important;
+    border-radius: var(--pe-radius) !important;
+    background: var(--pe-color-surface) !important;
+    padding: 24px !important;
+    gap: 8px 24px !important;
+}
+body.pe-admin-options .plataegala-fn-count {
+    display: inline-block;
+    background: var(--pe-color-primary-soft);
+    color: var(--pe-color-primary);
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: var(--pe-fs-sm);
+    margin-left: 10px !important;
+}
+
+/* WYSIWYG editor wrapper — light card */
+body.pe-admin-options .wp-editor-wrap {
+    border: 1px solid var(--pe-color-border-soft);
+    border-radius: var(--pe-radius);
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+/* =====================================================================
+ * 2) Setări calculator salarial (ACF sub-page) — light container only.
+ *    Nu atingem UI-ul intern ACF.
+ * ===================================================================== */
+
+body.pe-admin-calc #wpcontent,
+body.pe-admin-calc #wpcontent { padding-left: 24px; }
+
+body.pe-admin-calc .acf-settings-wrap > h1,
+body.pe-admin-calc .wrap > h1 {
+    font-family: var(--pe-font);
+    font-size: var(--pe-fs-2xl);
+    color: var(--pe-color-text);
+}
+
+body.pe-admin-calc .acf-postbox {
+    border: 1px solid var(--pe-color-border-soft);
+    border-radius: var(--pe-radius-lg);
+    box-shadow: var(--pe-shadow-sm);
+    margin-bottom: 24px;
+}
+body.pe-admin-calc .acf-postbox > .inside {
+    padding: 24px;
+}
+
+/* =====================================================================
+ * 3) Dashboard widget reskin (PlataEgala — Analiză)
+ * ===================================================================== */
+
+#plataegala_stats_widget .inside,
+#plataegala_stats_widget .pe-stats {
+    font-family: var(--pe-font);
+}
+#plataegala_stats_widget .pe-stats {
+    font-family: var(--pe-font);
+}
+#plataegala_stats_widget .pe-stats__toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0 18px;
+    border-bottom: 1px solid var(--pe-color-border-soft);
+    margin-bottom: 16px;
+}
+#plataegala_stats_widget .pe-stats__period-label {
+    color: var(--pe-color-text-muted);
+    font-size: var(--pe-fs-sm);
+}
+#plataegala_stats_widget .pe-stats__period {
+    display: inline-flex;
+    background: var(--pe-color-surface-soft);
+    border: 1px solid var(--pe-color-border-soft);
+    border-radius: var(--pe-radius);
+    padding: 3px;
+}
+#plataegala_stats_widget .pe-stats__period-btn {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: var(--pe-color-text-muted);
+    font-family: var(--pe-font);
+    font-size: var(--pe-fs-sm);
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+#plataegala_stats_widget .pe-stats__period-btn:hover {
+    color: var(--pe-color-primary);
+}
+#plataegala_stats_widget .pe-stats__period-btn.is-active {
+    background: var(--pe-color-surface);
+    color: var(--pe-color-primary);
+    box-shadow: var(--pe-shadow-sm);
+}
+
+#plataegala_stats_widget .pe-stats__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+#plataegala_stats_widget .pe-stats__card {
+    background: var(--pe-color-surface);
+    border: 1px solid var(--pe-color-border-soft);
+    border-radius: var(--pe-radius-lg);
+    box-shadow: var(--pe-shadow-sm);
+    padding: 24px;
+}
+#plataegala_stats_widget .pe-stats__card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+#plataegala_stats_widget .pe-stats__card-head h3 {
+    margin: 0;
+}
+#plataegala_stats_widget .pe-stats__spark {
+    flex-shrink: 0;
+    opacity: 0.95;
+}
+
+@media (max-width: 782px) {
+    #plataegala_stats_widget .pe-stats__grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+#plataegala_stats_widget .pe-stats__card h3 {
+    color: var(--pe-color-text-muted);
+    letter-spacing: 0.04em;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+#plataegala_stats_widget .pe-stats__big {
+    color: var(--pe-color-text);
+    font-size: 28px;
+    font-weight: 700;
+    margin: 6px 0 10px;
+}
+#plataegala_stats_widget .pe-stats__row {
+    border-bottom-color: var(--pe-color-border-soft);
+    padding: 4px 0;
+    color: var(--pe-color-text);
+}
+#plataegala_stats_widget .pe-stats__bar {
+    background: var(--pe-color-border-soft);
+    height: 6px;
+    border-radius: 3px;
+    margin-top: 4px;
+}
+#plataegala_stats_widget .pe-stats__bar > span {
+    background: var(--pe-color-primary);
+    border-radius: 3px;
+    transition: width 200ms ease;
+}
+#plataegala_stats_widget .pe-stats__bar--green > span { background: var(--pe-color-success); }
+#plataegala_stats_widget .pe-stats__bar--orange > span { background: var(--pe-color-danger); }
+#plataegala_stats_widget .pe-stats__hint {
+    color: var(--pe-color-text-muted);
+    font-size: var(--pe-fs-sm);
+}
+
+/* =====================================================================
+ * Mobile (≤ 782px – WP admin breakpoint)
+ * ===================================================================== */
+
+@media (max-width: 782px) {
+    body.pe-admin-options .nav-tab-wrapper {
+        flex-wrap: wrap;
+    }
+    body.pe-admin-options .form-table th {
+        width: auto;
+        padding-bottom: 8px;
+    }
+    #plataegala_stats_widget .pe-stats {
+        grid-template-columns: 1fr !important;
+    }
+}

@@ -1,0 +1,25 @@
+// 1. Import variables and override default Bootstrap variables
+@import "variables/colors";
+@import "variables/structure";
+@import "variables/typography";
+
+// 2. Import Bootstrap
+@import '../node_modules/bootstrap/scss/bootstrap';
+
+// 3. Import custom mixins
+@import "mixins/mixins";
+
+// 4. Import custom styles
+@import "base/base";
+
+// 5. Import custom components
+@import "components/components";
+
+// 6. Import custom template styles
+@import "templates/templates";
+
+// 7. Import plugins CSS
+@import "plugins/wpml";
+
+// 8. Import animations
+@import "utilities/animations";
