@@ -16,9 +16,7 @@
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap" rel="stylesheet">
+	<?php /* Onest — self-hosted (nu mai fetch la fonts.googleapis.com / fonts.gstatic.com — GDPR compliance). @font-face în sass/base/_fonts.scss */ ?>
 
 	<?php wp_head(); ?>
 </head>
