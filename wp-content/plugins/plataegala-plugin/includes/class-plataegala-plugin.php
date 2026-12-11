@@ -47,6 +47,7 @@ class PLATAEGALA_PLUGIN {
         require_once PLATAEGALA_PLUGIN_PATH . 'includes/dashboard-widget.php';
         require_once PLATAEGALA_PLUGIN_PATH . 'includes/admin-branding.php';
         require_once PLATAEGALA_PLUGIN_PATH . 'includes/consent-log.php';
+        require_once PLATAEGALA_PLUGIN_PATH . 'includes/gtm-consent-gate.php';
 
         $this->loader = new PLATAEGALA_PLUGIN_Loader();
     }

@@ -165,14 +165,15 @@
             } else if (act === 'collapse') {
                 closePrefs();
             } else if (act === 'save') {
-                // Decision = which button was pressed (semantically clean for
-                // audit). The categories column shows the actual outcome:
-                //   - "Permite tot"          → accepted_all
-                //   - "Doar cele necesare"   → rejected_all
-                //   - "Confirmă selecția"    → partial (custom selection,
-                //                              regardless of which categories
-                //                              the user happened to pick)
-                save(pickedCategories(), 'partial');
+                var picked = pickedCategories();
+                // Detect the real intent — if all optional categories are
+                // selected this is effectively "accept all"; if none, it's
+                // "reject all"; otherwise truly partial.
+                var optional = ['functional', 'statistics'];
+                var hasAll  = optional.every(function (c) { return picked.indexOf(c) !== -1; });
+                var hasNone = optional.every(function (c) { return picked.indexOf(c) === -1; });
+                var decision = hasAll ? 'accepted_all' : (hasNone ? 'rejected_all' : 'partial');
+                save(picked, decision);
                 hide();
             }
         });
